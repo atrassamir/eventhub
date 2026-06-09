@@ -1,6 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+
+
+export const viewport: Viewport = {
+  themeColor: '#4a55e8',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+}
+
 
 export const metadata: Metadata = {
   title: {
@@ -8,6 +17,16 @@ export const metadata: Metadata = {
     template: '%s | EventHub',
   },
   description: 'ثبت‌نام آنلاین رویدادها',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'EventHub',
+  },
+  icons: {
+    icon: '/icon.svg',
+    apple: '/apple-touch-icon.png',
+  },
 }
 
 

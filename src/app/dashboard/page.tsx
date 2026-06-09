@@ -2,6 +2,7 @@ import { prisma } from '@/lib/db'
 import StatsCard from '@/components/ui/StatsCard'
 import RegistrationRow from '@/components/ui/RegistrationRow'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'داشبورد ثبت‌نام‌ها',
@@ -69,9 +70,9 @@ export default async function DashboardPage() {
         <div className="text-center py-20">
           <p className="text-5xl mb-4">📭</p>
           <p className="text-gray-400 mb-2">هنوز ثبت‌نامی وجود ندارد</p>
-          <a href="/" className="text-brand-600 text-sm hover:underline">
+          <Link href="/" className="text-brand-600 text-sm hover:underline">
             رفتن به رویدادها ←
-          </a>
+          </Link>
         </div>
       ) : (
         <div className="flex flex-col gap-4">

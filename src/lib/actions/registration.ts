@@ -73,7 +73,7 @@ export async function fullRegisterAction(eventId: string, formData: unknown): Pr
     // ─── ۱. Validate ───
     const parsed = fullRegistrationSchema.safeParse(formData)
     if (!parsed.success) {
-        const firstError = parsed.error.errors[0]?.message ?? 'اطلاعات نامعتبر'
+        const firstError = parsed.error?.message ?? 'اطلاعات نامعتبر'
         return { success: false, message: firstError }
     }
 
