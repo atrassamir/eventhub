@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  date        DateTime
+  location    String
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+
+  tickets       TicketOption[]
+  registrations Registration[]
+}
+
+
+model TicketOption {
+  id        String     @id @default(cuid())
+  eventId   String
+  type      TicketType
+  label     String
+  price     Float
+  available Int
+
+  event         Event          @relation(fields: [eventId], references: [id])
+  registrations Registration[]
+}
+
+
+model Registration {
+  id        String             @id @default(cuid())
+  eventId   String
+  ticketId  String?
+  type      RegistrationType
+  status    RegistrationStatus @default(PENDING)
+  createdAt DateTime           @default(now())
+
+  // اطلاعات شخصی
+  fullName  String
+  email     String
+  phone     String
+  city      String?
+
+  // اطلاعات بلیط (برای فرم کامل)
+  ticketCount Int?
+  totalPrice  Float?
+
+  event  Event         @relation(fields: [eventId], references: [id])
+  ticket TicketOption? @relation(fields: [ticketId], references: [id])
+}
+
+
+enum TicketType {
+  FREE
+  STANDARD
+  VIP
+}
+
+
+enum RegistrationType {
+  SIMPLE
+  FULL
+}
+
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
